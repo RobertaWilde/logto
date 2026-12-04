@@ -1,0 +1,151 @@
+{
+  "tags": [
+    {
+      "name": "Tenant routing",
+      "description": "Discover which tenant owns a sign-in identifier. The resolver returns an explicit conflict when more than one active tenant matches, and never silently picks a tenant by priority or row order."
+    }
+  ],
+  "paths": {
+    "/api/tenant-routing/resolve": {
+      "post": {
+        "summary": "Resolve a tenant for a sign-in identifier",
+        "description": "Resolve a normalized sign-in identifier to a tenant. The optional source domain is matched against routing entries and active custom domains owned by candidate tenants; a tenant default endpoint also counts as a source-domain match. When more than one active tenant remains, the request is rejected with `409` and the response data contains every candidate, its priority, source domain, suspension state, and match reason. Priority is explanatory only and is never used to break a tie.",
+        "tags": ["Tenant routing", "Dev feature"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["identifier"],
+                "properties": {
+                  "identifier": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 384,
+                    "description": "The sign-in identifier. Matching is case-insensitive."
+                  },
+                  "sourceDomain": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "description": "The host name or URL of the source domain. When omitted, a unique active tenant is still routable; multiple active tenants become an explicit ambiguity."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A unique active tenant was resolved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "decision",
+                    "reason",
+                    "identifier",
+                    "sourceDomain",
+                    "tenantId",
+                    "tenantEndpoint",
+                    "matchedBy",
+                    "candidates"
+                  ],
+                  "properties": {
+                    "decision": {
+                      "type": "string",
+                      "enum": ["routed"]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "enum": [
+                        "unique_identifier",
+                        "source_domain_match",
+                        "tenant_domain_match"
+                      ]
+                    },
+                    "identifier": {
+                      "type": "string"
+                    },
+                    "sourceDomain": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "tenantId": {
+                      "type": "string"
+                    },
+                    "tenantEndpoint": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "matchedBy": {
+                      "type": "string",
+                      "enum": [
+                        "route_source_domain",
+                        "tenant_custom_domain",
+                        "tenant_default_domain",
+                        "identifier"
+                      ]
+                    },
+                    "candidates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "tenantId",
+                          "priority",
+                          "sourceDomain",
+                          "identifierType",
+                          "isSuspended",
+                          "matchedBy"
+                        ],
+                        "properties": {
+                          "tenantId": {
+                            "type": "string"
+                          },
+                          "priority": {
+                            "type": "integer"
+                          },
+                          "sourceDomain": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "identifierType": {
+                            "type": "string"
+                          },
+                          "isSuspended": {
+                            "type": "boolean"
+                          },
+                          "matchedBy": {
+                            "type": "string",
+                            "enum": [
+                              "route_source_domain",
+                              "tenant_custom_domain",
+                              "tenant_default_domain",
+                              "identifier"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Every matched tenant is suspended. The response data contains the candidates."
+          },
+          "404": {
+            "description": "No tenant route matches the identifier, or the supplied source domain does not match any candidate tenant."
+          },
+          "409": {
+            "description": "More than one active tenant matches. The response data contains the conflict reason and all candidates; no tenant is selected."
+          }
+        }
+      }
+    }
+  }
+}

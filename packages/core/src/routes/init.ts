@@ -52,6 +52,7 @@ import statusRoutes from './status.js';
 import subjectTokenRoutes from './subject-token.js';
 import swaggerRoutes from './swagger/index.js';
 import systemRoutes from './system.js';
+import tenantRoutingRoutes from './tenant-routing.js';
 import type { AnonymousRouter, ManagementApiRouter, UserRouter } from './types.js';
 import userAssetsRoutes from './user-assets.js';
 import verificationRoutes, { verificationApiPrefix } from './verification/index.js';
@@ -129,6 +130,7 @@ export const createRouters = (tenant: TenantContext) => {
   // General anonymous APIs - publicly accessible
   wellKnownRoutes(anonymousRouter, tenant);
   statusRoutes(anonymousRouter, tenant);
+  tenantRoutingRoutes(anonymousRouter, tenant);
   authnRoutes(anonymousRouter, tenant);
   samlApplicationAnonymousRoutes(anonymousRouter, tenant);
 

@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid68104",
+  "B": "/home/dev/feedback/uid68104",
+  "sha": "a0a9d23d5273b11b1241f22498e323230a3c5291",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "logto-io",
+    "repo": "logto",
+    "sha": "a0a9d23d5273b11b1241f22498e323230a3c5291"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "logto",
+    "cloneUrl": "https://github.com/RobertaWilde/logto.git"
+  },
+  "at": "2026-12-04T19:31:42.955Z"
+}
