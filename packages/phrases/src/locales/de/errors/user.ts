@@ -1,6 +1,10 @@
 const user = {
   id_already_in_use: 'Diese Benutzer-ID wird bereits verwendet.',
   username_already_in_use: 'Dieser Benutzername wird bereits verwendet.',
+  username_reserved:
+    'Der Benutzername „{{name}}“ ist ein reservierter Name (Quelle: {{source}}, Geltungsbereich: {{domain}}). Bitte wähle einen anderen Benutzernamen.',
+  username_generation_exhausted:
+    'Die Kandidatenfolge ist erschöpft; es konnte kein verfügbarer Benutzername aus dem angeforderten Präfix erzeugt werden. Bitte erneut versuchen oder einen Benutzernamen manuell angeben.',
   username_starts_with_number: 'Benutzername darf nicht mit einer Zahl beginnen.',
   username_invalid_charset_hard:
     'Benutzername darf nur Buchstaben, Zahlen und Unterstriche enthalten.',

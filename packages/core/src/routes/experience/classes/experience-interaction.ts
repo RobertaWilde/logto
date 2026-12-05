@@ -590,6 +590,14 @@ export default class ExperienceInteraction {
 
     await this.triggerPreRegisterAction();
 
+    // Final registration seam: enforce the reserved-name set for whatever username the profile
+    // carries (user-entered or auto-generated) before the user row is inserted.
+    if (this.profile.data.username) {
+      await this.tenant.libraries.reservedUsernames.assertUsernameNotReserved(
+        this.profile.data.username
+      );
+    }
+
     const user = await this.provisionLibrary.createUser(this.profile.data);
     log?.append({ user });
 

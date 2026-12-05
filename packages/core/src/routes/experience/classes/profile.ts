@@ -164,6 +164,9 @@ export class Profile {
         await this.signInExperienceValidator.getUsernamePolicy(),
         profile.username
       );
+      // Reserved-name set check: surface the specific reserved name/source/domain reason before
+      // the uniqueness check so an auto-generated or entered reserved name fails clearly.
+      await this.libraries.reservedUsernames.assertUsernameNotReserved(profile.username);
     }
 
     await this.profileValidator.guardProfileUniquenessAcrossUsers(profile);

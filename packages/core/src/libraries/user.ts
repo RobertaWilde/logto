@@ -27,6 +27,7 @@ import type { OmitAutoSetFields } from '#src/utils/sql.js';
 
 import { captureDeveloperEvent } from '../utils/posthog.js';
 
+import { createReservedUsernameLibrary } from './reserved-username.js';
 import { isPasswordValid, rejectInvalidCredentials } from './user-password-verification.js';
 import { convertBindMfaToMfaVerification, encryptUserPassword } from './user.utils.js';
 
@@ -58,6 +59,8 @@ export const createUserLibrary = (tenantId: string, queries: Queries) => {
     oidcSessionExtensions,
     signInExperiences: { getUsernameCaseSensitive },
   } = queries;
+
+  const reservedUsernameLibrary = createReservedUsernameLibrary(queries);
 
   const generateUserId = async (retries = 500) =>
     pRetry(
@@ -136,8 +139,14 @@ export const createUserLibrary = (tenantId: string, queries: Queries) => {
       throw new RequestError({ code: 'user.phone_already_in_use', status: 422 });
     }
 
-    if (username && (await hasUser(username, await getUsernameCaseSensitive(), excludeUserId))) {
-      throw new RequestError({ code: 'user.username_already_in_use', status: 422 });
+    if (username) {
+      // Reserved-name set judgment runs before the uniqueness query so a reserved collision is
+      // rejected with the matched source/domain reason instead of an opaque registration failure.
+      await reservedUsernameLibrary.assertUsernameNotReserved(username);
+
+      if (await hasUser(username, await getUsernameCaseSensitive(), excludeUserId)) {
+        throw new RequestError({ code: 'user.username_already_in_use', status: 422 });
+      }
     }
 
     if (identity && (await hasUserWithIdentity(identity.target, identity.id, excludeUserId))) {

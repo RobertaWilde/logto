@@ -1,6 +1,10 @@
 const user = {
   id_already_in_use: '이 사용자 ID는 이미 사용 중이에요.',
   username_already_in_use: '이 사용자 이름은 다른 사람이 이미 사용 중이에요.',
+  username_reserved:
+    '사용자 이름 "{{name}}"은(는) 예약된 이름입니다(출처: {{source}}, 적용 도메인: {{domain}}). 다른 사용자 이름을 사용해 주세요.',
+  username_generation_exhausted:
+    '후보 시퀀스가 소진되어 요청된 접두사에서 사용 가능한 사용자 이름을 생성할 수 없습니다. 다시 시도하거나 사용자 이름을 직접 지정하세요.',
   username_starts_with_number: '사용자 이름은 숫자로 시작할 수 없습니다.',
   username_invalid_charset_hard: '사용자 이름에는 문자, 숫자 및 밑줄만 포함될 수 있습니다.',
   username_too_short: '사용자 이름이 너무 짧습니다.',

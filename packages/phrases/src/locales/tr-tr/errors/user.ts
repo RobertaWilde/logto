@@ -1,6 +1,10 @@
 const user = {
   id_already_in_use: 'Bu kullanıcı kimliği zaten kullanımda.',
   username_already_in_use: 'Bu kullanıcı adı zaten kullanımda.',
+  username_reserved:
+    '«{{name}}» kullanıcı adı rezerve edilmiş bir addır (kaynak: {{source}}, geçerli etki alanı: {{domain}}). Lütfen başka bir kullanıcı adı seçin.',
+  username_generation_exhausted:
+    'Aday dizisi tükendiği için istenen önekten kullanılabilir bir kullanıcı adı üretilemedi. Lütfen tekrar deneyin veya manuel olarak bir kullanıcı adı belirtin.',
   username_starts_with_number: 'Kullanıcı adı bir sayı ile başlayamaz.',
   username_invalid_charset_hard: 'Kullanıcı adı yalnızca harfler, sayılar ve alt çizgi içerebilir.',
   username_too_short: 'Kullanıcı adı çok kısa.',

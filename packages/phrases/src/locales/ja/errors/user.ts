@@ -1,6 +1,10 @@
 const user = {
   id_already_in_use: 'このユーザー ID はすでに使用されています。',
   username_already_in_use: 'このユーザー名はすでに使用されています。',
+  username_reserved:
+    'ユーザー名「{{name}}」は予約済みの名前です（出典: {{source}}、有効ドメイン: {{domain}}）。別のユーザー名を入力してください。',
+  username_generation_exhausted:
+    '候補シーケンスを使い切ったため、指定された接頭辞から利用可能なユーザー名を生成できませんでした。再試行するか、ユーザー名を手動で指定してください。',
   username_starts_with_number: 'ユーザー名は数字で始めることはできません。',
   username_invalid_charset_hard:
     'ユーザー名には文字、数字、アンダースコアのみを含めることができます。',

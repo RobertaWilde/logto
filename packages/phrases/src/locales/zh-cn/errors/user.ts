@@ -1,6 +1,10 @@
 const user = {
   id_already_in_use: '该用户 ID 已被使用。',
   username_already_in_use: '该用户名已被使用。',
+  username_reserved:
+    '用户名「{{name}}」是系统保留名（来源：{{source}}，生效域：{{domain}}），请更换其他用户名。',
+  username_generation_exhausted:
+    '候选序列已耗尽，无法根据请求的前缀生成可用用户名，请重试或手动指定用户名。',
   username_starts_with_number: '用户名不能以数字开头。',
   username_invalid_charset_hard: '用户名只能包含字母、数字和下划线。',
   username_too_short: '用户名太短。',

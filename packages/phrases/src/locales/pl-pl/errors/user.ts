@@ -1,6 +1,10 @@
 const user = {
   id_already_in_use: 'To ID użytkownika jest już zajęte.',
   username_already_in_use: 'Nazwa użytkownika jest już zajęta.',
+  username_reserved:
+    'Nazwa użytkownika „{{name}}” jest nazwą zastrzeżoną (źródło: {{source}}, domena obowiązywania: {{domain}}). Wybierz inną nazwę użytkownika.',
+  username_generation_exhausted:
+    'Sekwencja kandydatów została wyczerpana i nie udało się wygenerować dostępnej nazwy użytkownika z żądanego prefiksu. Spróbuj ponownie lub podaj nazwę użytkownika ręcznie.',
   username_starts_with_number: 'Nazwa użytkownika nie może zaczynać się od cyfry.',
   username_invalid_charset_hard:
     'Nazwa użytkownika może zawierać tylko litery, cyfry i podkreślenia.',

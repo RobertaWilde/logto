@@ -16,6 +16,7 @@ import { createPasscodeLibrary } from '#src/libraries/passcode.js';
 import { createPhraseLibrary } from '#src/libraries/phrase.js';
 import { createProtectedAppLibrary } from '#src/libraries/protected-app.js';
 import { QuotaLibrary } from '#src/libraries/quota.js';
+import { createReservedUsernameLibrary } from '#src/libraries/reserved-username.js';
 import { createRoleScopeLibrary } from '#src/libraries/role-scope.js';
 import { createSamlApplicationsLibrary } from '#src/libraries/saml-application/saml-applications.js';
 import { createSamlSsoConnectorSigningKeyLibrary } from '#src/libraries/saml-sso-connector-signing-key.js';
@@ -34,6 +35,7 @@ import type Queries from './Queries.js';
 
 export default class Libraries {
   users = createUserLibrary(this.tenantId, this.queries);
+  reservedUsernames = createReservedUsernameLibrary(this.queries);
   phrases = createPhraseLibrary(this.queries);
   hooks = createHookLibrary(this.queries, {
     requestSlot: this.requestSlot,

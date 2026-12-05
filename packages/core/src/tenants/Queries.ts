@@ -21,6 +21,7 @@ import { createOidcModelInstanceQueries } from '#src/queries/oidc-model-instance
 import { createOneTimeTokenQueries } from '#src/queries/one-time-tokens.js';
 import OrganizationQueries from '#src/queries/organization/index.js';
 import { createPasscodeQueries } from '#src/queries/passcode.js';
+import { createReservedUsernamesQueries } from '#src/queries/reserved-usernames.js';
 import { createResourceQueries } from '#src/queries/resource.js';
 import { createRolesScopesQueries } from '#src/queries/roles-scopes.js';
 import { createRolesQueries } from '#src/queries/roles.js';
@@ -64,6 +65,7 @@ export default class Queries {
   oidcModelInstances = createOidcModelInstanceQueries(this.pool);
   passcodes = createPasscodeQueries(this.pool);
   resources = createResourceQueries(this.pool, this.wellKnownCache);
+  reservedUsernames = createReservedUsernamesQueries(this.pool);
   rolesScopes = createRolesScopesQueries(this.pool);
   roles = createRolesQueries(this.pool);
   scopes = createScopeQueries(this.pool);
